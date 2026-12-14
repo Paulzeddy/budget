@@ -1,0 +1,6 @@
+{
+  "name": "LedgerWise",
+  "description": "Smart monthly budget and expense tracker with interactive charts, AI insights, and PDF/DOCX printing and export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

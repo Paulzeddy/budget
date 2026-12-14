@@ -1,0 +1,136 @@
+{
+  "entities": {
+    "MonthlyBudget": {
+      "title": "MonthlyBudget",
+      "description": "User's monthly spending target for a specific YYYY-MM month.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "yearMonth": {
+          "type": "string",
+          "description": "Month identifier in YYYY-MM format."
+        },
+        "totalBudget": {
+          "type": "number",
+          "description": "Total monthly budget limit."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on update."
+        }
+      },
+      "required": ["userId", "yearMonth", "totalBudget", "createdAt", "updatedAt"]
+    },
+    "CategoryLimit": {
+      "title": "CategoryLimit",
+      "description": "Per-category monthly spending cap for a specific YYYY-MM month.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "yearMonth": {
+          "type": "string",
+          "description": "Month identifier in YYYY-MM format."
+        },
+        "category": {
+          "type": "string",
+          "description": "ExpenseCategory enum name."
+        },
+        "limitAmount": {
+          "type": "number",
+          "description": "Monthly spending cap for the category."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on update."
+        }
+      },
+      "required": ["userId", "yearMonth", "category", "limitAmount", "createdAt", "updatedAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "An individual monthly expense entry belonging to a user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "yearMonth": {
+          "type": "string",
+          "description": "Month identifier in YYYY-MM format."
+        },
+        "title": {
+          "type": "string",
+          "description": "Merchant or expense description."
+        },
+        "amount": {
+          "type": "number",
+          "description": "Positive expense amount."
+        },
+        "category": {
+          "type": "string",
+          "description": "ExpenseCategory or IncomeCategory enum name."
+        },
+        "entryType": {
+          "type": "string",
+          "description": "Entry type: EXPENSE or INCOME."
+        },
+        "dateMillis": {
+          "type": "integer",
+          "description": "Transaction date in UTC epoch milliseconds."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional notes."
+        },
+        "recurring": {
+          "type": "boolean",
+          "description": "Whether the entry repeats monthly."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on update."
+        }
+      },
+      "required": ["userId", "yearMonth", "title", "amount", "category", "entryType", "dateMillis", "notes", "recurring", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/monthlyBudgets/{monthId}": {
+      "schema": { "$ref": "#/entities/MonthlyBudget" },
+      "description": "Stores each user's monthly budget targets keyed by YYYY-MM."
+    },
+    "/users/{userId}/categoryLimits/{limitId}": {
+      "schema": { "$ref": "#/entities/CategoryLimit" },
+      "description": "Stores each user's per-category monthly spending limits."
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Stores each user's itemized monthly expenses."
+    }
+  }
+}

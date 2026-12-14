@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">LedgerWise</string>
+    <string name="nav_overview">Overview</string>
+    <string name="nav_charts">Charts</string>
+    <string name="nav_ledger">Ledger</string>
+    <string name="nav_reports">Export</string>
+    <string name="cd_add_expense">Add new expense</string>
+    <string name="cd_previous_month">Previous month</string>
+    <string name="cd_next_month">Next month</string>
+    <string name="cd_edit_budget">Edit monthly budget</string>
+    <string name="cd_empty_ledger">Empty ledger illustration</string>
+    <string name="cd_delete_expense">Delete expense</string>
+    <string name="cd_edit_expense">Edit expense</string>
+    <string name="cd_clear_search">Clear search</string>
+    <string name="cd_refresh_insights">Refresh smart insights</string>
+    <string name="cd_sign_out">Sign out</string>
+    <string name="error_invalid_amount">Enter a valid amount greater than zero.</string>
+    <string name="error_empty_title">Enter a description for this expense.</string>
+</resources>
