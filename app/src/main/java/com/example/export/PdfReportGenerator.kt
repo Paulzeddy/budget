@@ -7,6 +7,7 @@ import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
+import androidx.core.graphics.toColorInt
 import com.example.data.ai.AiCoachingReport
 import com.example.data.local.ExpenseEntity
 import com.example.data.model.ExpenseCategory
@@ -51,7 +52,6 @@ object PdfReportGenerator {
         options: ReportExportOptions
     ) {
         val doc = PdfDocument()
-        val pagesList = mutableListOf<PdfDocument.Page>()
 
         val titlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.WHITE
@@ -59,24 +59,24 @@ object PdfReportGenerator {
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         }
         val subtitlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#D6F2E3")
+            color = "#D6F2E3".toColorInt()
             textSize = 10f
         }
         val sectionPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#0F5132")
+            color = "#0F5132".toColorInt()
             textSize = 12f
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         }
         val bodyPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#181A18")
+            color = "#181A18".toColorInt()
             textSize = 9.5f
         }
         val mutedPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#5A615B")
+            color = "#5A615B".toColorInt()
             textSize = 8.5f
         }
         val boldBodyPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#181A18")
+            color = "#181A18".toColorInt()
             textSize = 9.5f
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         }
@@ -88,7 +88,7 @@ object PdfReportGenerator {
 
         // Header banner
         val headerRect = RectF(MARGIN, y, PAGE_WIDTH - MARGIN, y + 66f)
-        val headerBg = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#0F5132") }
+        val headerBg = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = "#0F5132".toColorInt() }
         canvas.drawRoundRect(headerRect, 10f, 10f, headerBg)
         canvas.drawText("LEDGERWISE FINANCIAL REPORT", MARGIN + 16f, y + 26f, titlePaint)
         val generatedDate = SimpleDateFormat("MMM d, yyyy", Locale.getDefault()).format(Date())
@@ -108,19 +108,19 @@ object PdfReportGenerator {
             "TOTAL SPENT" to ("−" + SmartBudgetAnalyzer.formatCurrency(metrics.totalSpent)),
             (if (metrics.remaining >= 0) "REMAINING" else "OVER BUDGET") to SmartBudgetAnalyzer.formatCurrency(kotlin.math.abs(metrics.remaining))
         )
-        val kpiBgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#F7F5F0") }
+        val kpiBgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = "#F7F5F0".toColorInt() }
         val kpiBorderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#D6D1C4")
+            color = "#D6D1C4".toColorInt()
             style = Paint.Style.STROKE
             strokeWidth = 1f
         }
         val kpiLabelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#5A615B")
+            color = "#5A615B".toColorInt()
             textSize = 7.5f
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         }
         val kpiValPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#181A18")
+            color = "#181A18".toColorInt()
             textSize = 12f
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         }
@@ -205,7 +205,7 @@ object PdfReportGenerator {
                 y = drawCategoryTableHeader(canvas, y)
             }
             val rowBg = Paint().apply {
-                color = if (idx % 2 == 0) Color.WHITE else Color.parseColor("#F7F5F0")
+                color = if (idx % 2 == 0) Color.WHITE else "#F7F5F0".toColorInt()
             }
             canvas.drawRect(MARGIN, y, PAGE_WIDTH - MARGIN, y + 20f, rowBg)
             canvas.drawText(row.category.displayName, MARGIN + 8f, y + 13.5f, boldBodyPaint)
@@ -219,9 +219,9 @@ object PdfReportGenerator {
             }
             val statusPaint = Paint(bodyPaint).apply {
                 color = when (row.status) {
-                    BudgetHealthStatus.ON_TRACK -> Color.parseColor("#0F5132")
-                    BudgetHealthStatus.CAUTION -> Color.parseColor("#D97706")
-                    BudgetHealthStatus.OVER_BUDGET -> Color.parseColor("#DC2626")
+                    BudgetHealthStatus.ON_TRACK -> "#0F5132".toColorInt()
+                    BudgetHealthStatus.CAUTION -> "#D97706".toColorInt()
+                    BudgetHealthStatus.OVER_BUDGET -> "#DC2626".toColorInt()
                 }
                 typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
             }
@@ -259,7 +259,7 @@ object PdfReportGenerator {
                         y = drawLedgerTableHeader(canvas, y)
                     }
                     val rowBg = Paint().apply {
-                        color = if (idx % 2 == 0) Color.WHITE else Color.parseColor("#F7F5F0")
+                        color = if (idx % 2 == 0) Color.WHITE else "#F7F5F0".toColorInt()
                     }
                     canvas.drawRect(MARGIN, y, PAGE_WIDTH - MARGIN, y + 20f, rowBg)
                     canvas.drawText(MonthKey.formatShortDate(expense.dateMillis), MARGIN + 8f, y + 13.5f, mutedPaint)
@@ -274,7 +274,7 @@ object PdfReportGenerator {
                     canvas.drawText(typeLabel, MARGIN + 380f, y + 13.5f, mutedPaint)
                     val amtPaint = Paint(boldBodyPaint).apply {
                         textAlign = Paint.Align.RIGHT
-                        if (expense.isIncome) color = Color.parseColor("#0F5132")
+                        if (expense.isIncome) color = "#0F5132".toColorInt()
                     }
                     val signedAmt = (if (expense.isIncome) "+" else "−") + SmartBudgetAnalyzer.formatCurrency(expense.amount)
                     canvas.drawText(signedAmt, PAGE_WIDTH - MARGIN - 8f, y + 13.5f, amtPaint)
@@ -290,7 +290,7 @@ object PdfReportGenerator {
     }
 
     private fun drawCategoryTableHeader(canvas: Canvas, y: Float): Float {
-        val headerBg = Paint().apply { color = Color.parseColor("#0F5132") }
+        val headerBg = Paint().apply { color = "#0F5132".toColorInt() }
         val headerText = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.WHITE
             textSize = 8.5f
@@ -306,7 +306,7 @@ object PdfReportGenerator {
     }
 
     private fun drawLedgerTableHeader(canvas: Canvas, y: Float): Float {
-        val headerBg = Paint().apply { color = Color.parseColor("#0F5132") }
+        val headerBg = Paint().apply { color = "#0F5132".toColorInt() }
         val headerText = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.WHITE
             textSize = 8.5f
@@ -324,7 +324,7 @@ object PdfReportGenerator {
 
     private fun drawFooter(canvas: Canvas, pageNumber: Int) {
         val footerPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#5A615B")
+            color = "#5A615B".toColorInt()
             textSize = 8f
         }
         canvas.drawText("LedgerWise Monthly Budget Report", MARGIN, PAGE_HEIGHT - 20f, footerPaint)

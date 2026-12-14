@@ -368,6 +368,7 @@ fun LedgerWiseApp(
                                 onEditBudget = { showBudgetSheet = true },
                                 onEditExpense = { exp ->
                                     editingExpense = exp
+                                    initialSheetEntryType = exp.resolvedEntryType
                                     showExpenseSheet = true
                                 },
                                 onDeleteExpense = viewModel::deleteExpense

@@ -10,7 +10,6 @@
     <string name="cd_edit_budget">Edit monthly budget</string>
     <string name="cd_empty_ledger">Empty ledger illustration</string>
     <string name="cd_delete_expense">Delete expense</string>
-    <string name="cd_edit_expense">Edit expense</string>
     <string name="cd_clear_search">Clear search</string>
     <string name="cd_refresh_insights">Refresh smart insights</string>
     <string name="cd_sign_out">Sign out</string>

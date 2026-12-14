@@ -20,9 +20,6 @@ import java.io.FileOutputStream
 
 object ReportPrintHelper {
 
-    // Hold active WebView reference until print job starts so GC cannot drop it mid-load
-    private var activePrintWebView: WebView? = null
-
     fun printPdfFile(
         context: Context,
         pdfFile: File,
@@ -83,7 +80,8 @@ object ReportPrintHelper {
     ) {
         val html = DocxReportGenerator.buildPrintableHtml(metrics, expenses, aiReport, options)
         val webView = WebView(context)
-        activePrintWebView = webView
+        val activeHolder = arrayOfNulls<WebView>(1)
+        activeHolder[0] = webView
         webView.webViewClient = object : WebViewClient() {
             override fun onPageFinished(view: WebView?, url: String?) {
                 val printManager = context.getSystemService(Context.PRINT_SERVICE) as? PrintManager
@@ -91,7 +89,7 @@ object ReportPrintHelper {
                     val adapter = view.createPrintDocumentAdapter(jobName)
                     printManager.print(jobName, adapter, PrintAttributes.Builder().build())
                 }
-                activePrintWebView = null
+                activeHolder[0] = null
             }
         }
         webView.loadDataWithBaseURL(null, html, "text/html", "UTF-8", null)

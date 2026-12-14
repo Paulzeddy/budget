@@ -1,6 +1,7 @@
 package com.example.data.model
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.TrendingUp
 import androidx.compose.material.icons.rounded.AccountBalanceWallet
 import androidx.compose.material.icons.rounded.AttachMoney
 import androidx.compose.material.icons.rounded.Bolt
@@ -15,7 +16,6 @@ import androidx.compose.material.icons.rounded.Replay
 import androidx.compose.material.icons.rounded.Restaurant
 import androidx.compose.material.icons.rounded.ShoppingBag
 import androidx.compose.material.icons.rounded.ShoppingCart
-import androidx.compose.material.icons.rounded.TrendingUp
 import androidx.compose.material.icons.rounded.Work
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
@@ -69,7 +69,7 @@ enum class IncomeCategory(
     ),
     INVESTMENT(
         displayName = "Investments",
-        icon = Icons.Rounded.TrendingUp,
+        icon = Icons.AutoMirrored.Rounded.TrendingUp,
         color = Color(0xFF0284C7),
         keywords = listOf("dividend", "interest", "stock", "etf", "crypto", "yield", "rental")
     ),

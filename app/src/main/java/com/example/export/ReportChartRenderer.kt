@@ -2,10 +2,11 @@ package com.example.export
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Typeface
+import androidx.core.graphics.createBitmap
+import androidx.core.graphics.toColorInt
 import com.example.data.smart.BudgetHealthStatus
 import com.example.data.smart.SmartBudgetAnalyzer
 import com.example.data.smart.SmartMonthMetrics
@@ -16,9 +17,9 @@ object ReportChartRenderer {
     fun renderSummaryChartBitmap(metrics: SmartMonthMetrics): Bitmap {
         val width = 1200
         val height = 520
-        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+        val bitmap = createBitmap(width, height)
         val canvas = Canvas(bitmap)
-        canvas.drawColor(Color.parseColor("#FFFFFF"))
+        canvas.drawColor("#FFFFFF".toColorInt())
 
         drawChartsOnCanvas(
             canvas = canvas,
@@ -36,11 +37,11 @@ object ReportChartRenderer {
         scale: Float = 1.0f
     ) {
         val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#F7F5F0")
+            color = "#F7F5F0".toColorInt()
             style = Paint.Style.FILL
         }
         val borderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#D6D1C4")
+            color = "#D6D1C4".toColorInt()
             style = Paint.Style.STROKE
             strokeWidth = 1f * scale
         }
@@ -48,16 +49,16 @@ object ReportChartRenderer {
         canvas.drawRoundRect(bounds, 10f * scale, 10f * scale, borderPaint)
 
         val titlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#181A18")
+            color = "#181A18".toColorInt()
             textSize = 11f * scale
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         }
         val subPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#5A615B")
+            color = "#5A615B".toColorInt()
             textSize = 8.5f * scale
         }
         val valuePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#181A18")
+            color = "#181A18".toColorInt()
             textSize = 9f * scale
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         }
@@ -82,7 +83,7 @@ object ReportChartRenderer {
 
         if (active.isEmpty() || metrics.totalSpent <= 0.0) {
             val emptyPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = Color.parseColor("#D6D1C4")
+                color = "#D6D1C4".toColorInt()
                 style = Paint.Style.STROKE
                 strokeWidth = strokeW
             }
@@ -103,12 +104,12 @@ object ReportChartRenderer {
         }
 
         val centerLabelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#5A615B")
+            color = "#5A615B".toColorInt()
             textSize = 7.5f * scale
             textAlign = Paint.Align.CENTER
         }
         val centerAmountPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#0F5132")
+            color = "#0F5132".toColorInt()
             textSize = 10.5f * scale
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
             textAlign = Paint.Align.CENTER
@@ -142,7 +143,7 @@ object ReportChartRenderer {
         val rowH = availableH / topCats.size.coerceAtLeast(1)
 
         val trackPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#E4E0D5")
+            color = "#E4E0D5".toColorInt()
             style = Paint.Style.FILL
         }
         val barPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -168,8 +169,8 @@ object ReportChartRenderer {
             val ratio = item.utilizationRatio.coerceIn(0f, 1f)
             if (ratio > 0f) {
                 barPaint.color = when (item.status) {
-                    BudgetHealthStatus.OVER_BUDGET -> Color.parseColor("#DC2626")
-                    BudgetHealthStatus.CAUTION -> Color.parseColor("#D97706")
+                    BudgetHealthStatus.OVER_BUDGET -> "#DC2626".toColorInt()
+                    BudgetHealthStatus.CAUTION -> "#D97706".toColorInt()
                     BudgetHealthStatus.ON_TRACK -> item.category.colorInt
                 }
                 val fillRect = RectF(rightLeft, barTop, rightLeft + barW * ratio, barBottom)
