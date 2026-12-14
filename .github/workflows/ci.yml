@@ -81,10 +81,14 @@ jobs:
         run: firebase emulators:exec --only firestore "node --test firestore.test.js"
 
       - name: Deploy Firestore rules to Firebase
-        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master') && secrets.FIREBASE_SERVICE_ACCOUNT != ''
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: |
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
+            echo "FIREBASE_SERVICE_ACCOUNT is not configured; skipping deployment."
+            exit 0
+          fi
           echo "$FIREBASE_SERVICE_ACCOUNT" > /tmp/firebase-sa.json
           GOOGLE_APPLICATION_CREDENTIALS=/tmp/firebase-sa.json firebase deploy --only firestore:rules --project com-aistudio-ledgerwise-c069e
           rm -f /tmp/firebase-sa.json
